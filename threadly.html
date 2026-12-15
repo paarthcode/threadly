@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threadly - discussion forum</title>
+  <style>
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e9edf0;
+  color: #1c1c1c;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 20px;
+  background: white;
+  border-bottom: 1px solid #ccc;
+}
+
+.logo {
+  margin: 0;
+  font-size: 22px;
+}
+
+.icon {
+  background: #0f9d8a;
+  color: white;
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+header input {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: #f6f7f8;
+}
+
+.login {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #0f9d8a;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.page {
+  display: flex;
+  gap: 20px;
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+main {
+  flex: 1;
+}
+
+aside {
+  width: 300px;
+}
+
+.sort {
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.sort a {
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-weight: bold;
+  color: #666;
+}
+
+.sort a:hover {
+  background: #eee;
+}
+
+.sort .active {
+  background: #e8e8e8;
+  color: #1c1c1c;
+}
+
+.post {
+  display: flex;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.post:hover {
+  border-color: #888;
+}
+
+.votes {
+  width: 50px;
+  padding-top: 10px;
+  background: #f8f9fa;
+  text-align: center;
+  font-size: 13px;
+  border-radius: 6px 0 0 6px;
+}
+
+.votes span {
+  display: block;
+  color: #999;
+  cursor: pointer;
+}
+
+.votes span:hover {
+  color: #0f9d8a;
+}
+
+.votes b {
+  display: block;
+  margin: 4px 0;
+}
+
+.content {
+  padding: 10px 14px;
+}
+
+.content h2 {
+  margin: 4px 0 8px;
+  font-size: 18px;
+}
+
+.content p {
+  margin: 6px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: #777;
+}
+
+.box {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+}
+
+.box h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.box ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.join {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 20px;
+  background: #5b4bdb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.comment {
+  border-left: 2px solid #ddd;
+  padding-left: 12px;
+  margin: 12px 0;
+}
+
+.comment p {
+  margin: 4px 0;
+}
+
+@media (max-width: 800px) {
+  .page {
+    flex-direction: column;
+  }
+
+  aside {
+    width: auto;
+  }
+}
+
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <h1 class="logo"><a href="#top"><span class="icon">T</span> threadly</a></h1>
+    <input type="text" placeholder="Search Threadly">
+    <button class="login">Log In</button>
+  </header>
+
+  <div class="page">
+
+    <main>
+      <div class="sort">
+        <a href="#" class="active">Hot</a>
+        <a href="#">New</a>
+        <a href="#">Top</a>
+      </div>
+
+      <div class="post">
+        <div class="votes"><span>&#9650;</span><b>12.4k</b><span>&#9660;</span></div>
+        <div class="content">
+          <p class="small"><b>c/webdev</b> - Posted by u/codecraft - 3 hours ago</p>
+          <h2><a href="#post">I built my first website using only HTML and CSS!</a></h2>
+          <p>It took two weeks but I finally understand how Flexbox works.</p>
+          <p class="small"><a href="#post">482 comments</a> &nbsp; Share &nbsp; Save</p>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="votes"><span>&#9650;</span><b>8.1k</b><span>&#9660;</span></div>
+        <div class="content">
+          <p class="small"><b>c/aww</b> - Posted by u/petlover - 5 hours ago</p>
+          <h2><a href="#post">My cat refuses to leave the laptop while I code</a></h2>
+          <p class="small"><a href="#post">210 comments</a> &nbsp; Share &nbsp; Save</p>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="votes"><span>&#9650;</span><b>5.6k</b><span>&#9660;</span></div>
+        <div class="content">
+          <p class="small"><b>c/AskAnything</b> - Posted by u/curious_mind - 8 hours ago</p>
+          <h2><a href="#post">What is the best advice you got as a first-year student?</a></h2>
+          <p class="small"><a href="#post">1.3k comments</a> &nbsp; Share &nbsp; Save</p>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="votes"><span>&#9650;</span><b>3.2k</b><span>&#9660;</span></div>
+        <div class="content">
+          <p class="small"><b>c/learnprogramming</b> - Posted by u/newbie_dev - 12 hours ago</p>
+          <h2><a href="#post">Beginner tips: how to stop copying and start understanding code</a></h2>
+          <p>Type the code yourself, break it on purpose, then fix it.</p>
+          <p class="small"><a href="#post">356 comments</a> &nbsp; Share &nbsp; Save</p>
+        </div>
+      </div>
+
+      <div class="post">
+        <div class="votes"><span>&#9650;</span><b>2.0k</b><span>&#9660;</span></div>
+        <div class="content">
+          <p class="small"><b>c/pics</b> - Posted by u/traveller - 1 day ago</p>
+          <h2><a href="#post">Sunrise over the mountains this morning</a></h2>
+          <p class="small"><a href="#post">98 comments</a> &nbsp; Share &nbsp; Save</p>
+        </div>
+      </div>
+
+      <!-- Post page: the full post with its comments -->
+      <section id="post">
+      <div class="post">
+        <div class="votes"><span>&#9650;</span><b>12.4k</b><span>&#9660;</span></div>
+        <div class="content">
+          <p class="small"><b>c/webdev</b> - Posted by u/codecraft - 3 hours ago</p>
+          <h2>I built my first website using only HTML and CSS!</h2>
+          <p>It took two weeks but I finally understand how Flexbox works.
+             Next I want to learn how to make it responsive for phones.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Comments (3)</h3>
+
+        <div class="comment">
+          <p class="small"><b>u/aarav</b> - 2 hours ago</p>
+          <p>Congrats! Flexbox clicks after you build a few layouts.</p>
+
+          <div class="comment">
+            <p class="small"><b>u/codecraft</b> - 1 hour ago</p>
+            <p>Thanks! Grid was harder for me.</p>
+          </div>
+        </div>
+
+        <div class="comment">
+          <p class="small"><b>u/mia_codes</b> - 1 hour ago</p>
+          <p>Try media queries next, they make a big difference.</p>
+        </div>
+      </div>
+
+      <a href="#top">Back to top</a>
+      </section>
+    </main>
+
+    <aside>
+      <div class="box">
+        <h3>Home</h3>
+        <p>Your personal Threadly front page. Come here to check in with your favourite communities.</p>
+        <button class="join">Create Post</button>
+      </div>
+
+      <div class="box">
+        <h3>Popular Communities</h3>
+        <ul>
+          <li>c/webdev</li>
+          <li>c/learnprogramming</li>
+          <li>c/AskAnything</li>
+          <li>c/aww</li>
+          <li>c/pics</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>About c/webdev</h3>
+        <p>A community for web developers to share projects and ask questions.</p>
+        <button class="join">Join</button>
+      </div>
+    </aside>
+
+  </div>
+
+</body>
+</html>
